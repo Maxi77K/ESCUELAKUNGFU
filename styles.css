@@ -8,38 +8,72 @@ html, body {
   background: #b30000;
   color: #fff;
 }
- 
-/* NAV */
-nav {
-  background: #b30000;
-  padding: 15px 20px;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  border-bottom: 3px solid #ffcc00;
+
+/* ===================================================
+   NAV PRINCIPAL (BLINDADO CONTRA BOOTSTRAP)
+   =================================================== */
+nav,
+nav.nav-principal {
+  background-color: #b30000 !important;
+  padding: 14px 20px !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  z-index: 1000 !important;
+  border-bottom: 3px solid #ffcc00 !important;
+  margin: 0 !important;
 }
- 
-nav ul {
-  list-style: none;
+
+nav .nav-container,
+nav > div {
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin: 0;
-  padding: 0;
+  align-items: center;
 }
- 
+
+nav ul,
+nav ul.nav-menu {
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-wrap: wrap !important;
+}
+
+nav li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 nav li a {
-  color: #ffcc00;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
+  color: #ffcc00 !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  font-size: 1.05rem !important;
+  transition: color 0.3s ease, transform 0.2s ease !important;
+  display: inline-block !important;
 }
- 
+
 nav li a:hover {
-  color: #fff;
+  color: #ffffff !important;
+  transform: translateY(-2px);
 }
- 
+
+/* Espacio superior uniforme bajo el nav fijo */
+.hero,
+main {
+  padding-top: 85px !important;
+}
+
 /* HERO */
 .hero {
   flex: 1;
@@ -50,19 +84,19 @@ nav li a:hover {
   text-align: center;
   padding-top: 90px;
 }
- 
+
 .hero h1 {
   font-size: 2.5em;
   color: #ffcc00;
   margin-top: 20px;
 }
- 
+
 .hero p {
   font-size: 1.2em;
   color: #fff;
   margin: 15px 0 25px;
 }
- 
+
 /* Logo */
 .logo-img {
   width: 220px;
@@ -74,7 +108,7 @@ nav li a:hover {
   margin-left: auto;
   margin-right: auto;
 }
- 
+
 /* Botón */
 .btn {
   background: #ffcc00;
@@ -85,17 +119,17 @@ nav li a:hover {
   font-weight: bold;
   transition: 0.3s;
 }
- 
+
 .btn:hover {
   background: #fff;
   color: #b30000;
 }
- 
+
 /* MAIN SECTIONS */
 main {
   flex: 1;
 }
- 
+
 main section {
   background: #800000;
   padding: 40px;
@@ -103,8 +137,9 @@ main section {
   border-radius: 10px;
   max-width: 1000px;
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  box-sizing: border-box;
 }
- 
+
 main h2 {
   color: #ffcc00;
   text-align: center;
@@ -113,28 +148,28 @@ main h2 {
   border-bottom: 2px solid #ffcc00;
   padding-bottom: 10px;
 }
- 
+
 main h3 {
   color: #ffcc00;
   margin-top: 20px;
   font-size: 1.4em;
 }
- 
+
 main p {
   line-height: 1.6;
   margin-bottom: 20px;
 }
- 
+
 main ul {
   list-style: disc;
   padding-left: 40px;
   margin-bottom: 20px;
 }
- 
+
 main li {
   margin-bottom: 10px;
 }
- 
+
 /* Imagen de historia */
 .historia-img {
   display: block;
@@ -144,30 +179,74 @@ main li {
   border-radius: 10px;
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
 }
- 
-/* GALERÍA */
-#galeria ul {
+
+/* CARD PROFESOR (BASE ESCRITORIO) */
+.card-profesor {
   display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  list-style: none;
-  padding: 0;
+  align-items: center;
+  gap: 25px;
 }
- 
-#galeria img {
-  width: 250px;
+
+.card-profesor img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
   border-radius: 10px;
   border: 3px solid #ffcc00;
   box-shadow: 0 0 10px rgba(0,0,0,0.6);
-  transition: transform 0.3s;
+  flex-shrink: 0;
 }
- 
-#galeria img:hover {
-  transform: scale(1.05);
+
+.card-profesor .bio {
+  flex: 1;
 }
- 
-/* CARRUSEL */
+
+/* MAPA RESPONSIVE */
+iframe {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* GALERÍA */
+#galeria ul,
+ul#galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#galeria li,
+ul#galeria li {
+  list-style: none !important;
+  display: flex;
+  justify-content: center;
+}
+
+#galeria img,
+ul#galeria img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 3px solid #ffcc00;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+}
+
+#galeria img:hover,
+ul#galeria img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+}
+
+/* CARRUSEL / CÓDIGO ÉTICO */
 #codigo-etico {
   background: #800000;
   padding: 40px;
@@ -176,18 +255,18 @@ main li {
   margin: 40px auto;
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
 }
- 
+
 #codigo-etico h2 {
   font-size: 2em;
   border-bottom: 2px solid #ffcc00;
   padding-bottom: 10px;
 }
- 
+
 #codigo-etico p {
   line-height: 1.6;
   margin-bottom: 30px;
 }
- 
+
 /* FORMULARIO INSCRIPCIÓN */
 .form-inscripcion {
   background: #800000;
@@ -200,12 +279,12 @@ main li {
   flex-direction: column;
   gap: 15px;
 }
- 
+
 .form-inscripcion label {
   font-weight: bold;
   color: #fff;
 }
- 
+
 .form-inscripcion input,
 .form-inscripcion textarea {
   padding: 10px;
@@ -213,7 +292,7 @@ main li {
   border-radius: 5px;
   font-size: 1em;
 }
- 
+
 .form-inscripcion button.btn {
   background: #ffcc00;
   color: #000;
@@ -224,12 +303,12 @@ main li {
   cursor: pointer;
   transition: 0.3s;
 }
- 
+
 .form-inscripcion button.btn:hover {
   background: #fff;
   color: #b30000;
 }
- 
+
 /* FOOTER */
 footer {
   background: #b30000;
@@ -238,10 +317,9 @@ footer {
   padding: 20px;
   border-top: 3px solid #ffcc00;
 }
- 
+
 /* ====================================================
    ASIDE: CLIMA (AJAX + JSON)
-   Posicionado fijo a la derecha en escritorio
    ==================================================== */
 aside#clima-aside {
   position: fixed;
@@ -257,7 +335,7 @@ aside#clima-aside {
   z-index: 999;
   text-align: center;
 }
- 
+
 aside#clima-aside h3 {
   margin-top: 0;
   font-size: 1.1em;
@@ -266,23 +344,20 @@ aside#clima-aside h3 {
   padding-bottom: 8px;
   margin-bottom: 12px;
 }
- 
-/* Ciudad */
+
 .clima-ciudad {
   font-size: 0.85em;
   color: #ffcc00;
   margin-bottom: 6px;
 }
- 
-/* Ícono del clima */
+
 .clima-icono {
   width: 70px;
   height: 70px;
   margin: 0 auto;
   display: block;
 }
- 
-/* Temperatura grande */
+
 .clima-temp {
   font-size: 2.4em;
   font-weight: bold;
@@ -290,16 +365,14 @@ aside#clima-aside h3 {
   line-height: 1;
   margin: 5px 0;
 }
- 
-/* Descripción (ej: "cielo despejado") */
+
 .clima-desc {
   font-size: 0.9em;
   text-transform: capitalize;
   color: #fff;
   margin-bottom: 10px;
 }
- 
-/* Detalles: sensación, humedad, viento */
+
 .clima-detalles {
   display: flex;
   flex-direction: column;
@@ -311,73 +384,59 @@ aside#clima-aside h3 {
   padding: 8px;
   margin-bottom: 10px;
 }
- 
-/* Texto de actualización */
+
 .clima-actualizado {
   font-size: 0.7em;
   color: #ffcc0099;
   margin: 0;
 }
- 
+
 /* ================================
    MEDIA QUERIES
    ================================ */
- 
+
 /* TABLET (max 768px) */
 @media (max-width: 768px) {
- 
-  nav ul {
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
+  .hero,
+  main {
+    padding-top: 80px !important;
   }
- 
-  .hero {
-    padding-top: 140px;
-  }
- 
+
   .hero h1 {
     font-size: 1.8em;
   }
- 
-  .hero p {
-    font-size: 1em;
-  }
- 
+
   .logo-img {
     width: 150px;
   }
- 
+
+  .card-profesor {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .card-profesor img {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 15px auto;
+  }
+
   main section {
     padding: 20px;
     margin: 20px 10px;
   }
- 
-  main h2 {
-    font-size: 1.5em;
-  }
- 
-  main h3 {
-    font-size: 1.2em;
-  }
- 
-  #galeria img {
-    width: 100%;
-    max-width: 300px;
-  }
- 
+
   #codigo-etico {
     padding: 20px;
     margin: 20px 10px;
   }
- 
+
   .form-inscripcion {
     max-width: 100%;
     margin: 10px;
     padding: 15px;
   }
- 
-  /* Aside clima: baja al flujo normal en tablet/móvil */
+
   aside#clima-aside {
     position: static;
     width: 100%;
@@ -386,98 +445,82 @@ aside#clima-aside h3 {
     border-radius: 10px;
   }
 }
- 
+
 /* CELULAR (max 480px) */
 @media (max-width: 480px) {
- 
-  nav {
-    padding: 10px;
+  nav,
+  nav.nav-principal {
+    padding: 10px 8px !important;
   }
- 
-  nav ul {
-    gap: 8px;
+
+  nav ul,
+  nav ul.nav-menu {
+    gap: 12px !important;
   }
- 
+
   nav li a {
-    font-size: 0.9em;
+    font-size: 0.88rem !important;
   }
- 
-  .hero {
-    padding-top: 160px;
-    padding-left: 10px;
-    padding-right: 10px;
+
+  .hero,
+  main {
+    padding-top: 75px !important;
   }
- 
+
   .hero h1 {
     font-size: 1.4em;
   }
- 
+
   .logo-img {
     width: 120px;
   }
- 
+
   main section {
     padding: 15px;
     margin: 15px 5px;
     border-radius: 5px;
   }
- 
+
   main h2 {
     font-size: 1.3em;
   }
- 
+
   main ul {
     padding-left: 20px;
   }
- 
-  #galeria ul {
-    flex-direction: column;
-    align-items: center;
+
+  #galeria ul,
+  ul#galeria {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 0 !important;
   }
- 
-  #galeria img {
+
+  #galeria img,
+  ul#galeria img {
     width: 100%;
+    height: auto;
   }
- 
+
   .form-inscripcion {
     padding: 10px;
     gap: 10px;
   }
- 
+
   .form-inscripcion input,
   .form-inscripcion textarea {
     font-size: 0.95em;
   }
- 
+
   footer {
     font-size: 0.85em;
     padding: 15px;
   }
- 
+
   aside#clima-aside {
     position: static;
     width: 100%;
     margin: 10px 0;
     border-radius: 8px;
   }
-}
- 
-#galeria {
-  columns: 2;
-  gap: 15px;
-  list-style: none;
-  padding: 0;
-}
- 
-#galeria li {
-  break-inside: avoid;
-  margin-bottom: 15px;
-}
- 
-#galeria img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  border: 3px solid #ffcc00;
-  box-shadow: 0 0 10px rgba(0,0,0,0.6);
 }
