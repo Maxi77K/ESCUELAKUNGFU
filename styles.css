@@ -71,7 +71,7 @@ nav li a:hover {
 /* Espacio superior uniforme bajo el nav fijo */
 .hero,
 main {
-  padding-top: 85px !important;
+  padding-top: 95px !important;
 }
 
 /* HERO */
@@ -82,13 +82,12 @@ main {
   align-items: center;
   justify-content: flex-start;
   text-align: center;
-  padding-top: 90px;
 }
 
 .hero h1 {
   font-size: 2.5em;
   color: #ffcc00;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .hero p {
@@ -118,6 +117,7 @@ main {
   border-radius: 5px;
   font-weight: bold;
   transition: 0.3s;
+  display: inline-block;
 }
 
 .btn:hover {
@@ -270,27 +270,35 @@ ul#galeria img:hover {
 /* FORMULARIO INSCRIPCIÓN */
 .form-inscripcion {
   background: #800000;
-  padding: 20px;
+  padding: 25px;
   border-radius: 10px;
   max-width: 500px;
-  margin: 20px auto;
+  margin: 20px auto 40px auto;
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
   display: flex;
   flex-direction: column;
   gap: 15px;
+  box-sizing: border-box;
 }
 
 .form-inscripcion label {
   font-weight: bold;
   color: #fff;
+  text-align: left;
 }
 
 .form-inscripcion input,
 .form-inscripcion textarea {
-  padding: 10px;
-  border: 2px solid #ffcc00;
-  border-radius: 5px;
-  font-size: 1em;
+  width: 100% !important;
+  display: block !important;
+  padding: 10px 12px !important;
+  border: 2px solid #ffcc00 !important;
+  border-radius: 5px !important;
+  font-size: 1em !important;
+  box-sizing: border-box !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  transition: border-color 0.2s ease;
 }
 
 .form-inscripcion button.btn {
@@ -302,6 +310,7 @@ ul#galeria img:hover {
   font-weight: bold;
   cursor: pointer;
   transition: 0.3s;
+  width: 100%;
 }
 
 .form-inscripcion button.btn:hover {
