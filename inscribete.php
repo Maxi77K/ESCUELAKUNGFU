@@ -70,7 +70,7 @@ if (empty($_SESSION['csrf_token'])) {
  
   <!-- FOOTER -->
   <footer>
-    <p>Escuela Kung Fu Valle Aconcagua</p>
+    <p>&copy; 2026 Escuela Kung Fu Valle Aconcagua | manu.kf.chlft@gmail.com</p>
   </footer>
  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
