@@ -552,3 +552,108 @@ aside#clima-aside h3 {
     border-radius: 8px;
   }
 }
+
+/* CONTENEDOR DE BOTONES HERO */
+.hero-botones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+/* Botón Inscríbete (Dorado) */
+.btn-inscribete {
+  background: #ffcc00;
+  color: #000000;
+  padding: 12px 24px;
+}
+
+.btn-inscribete:hover {
+  background: #ffffff;
+  color: #b30000;
+}
+
+/* Botón WhatsApp Precios (Verde) */
+.btn-wsp-hero {
+  background: #25D366;
+  color: #ffffff;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-wsp-hero:hover {
+  background: #1eb954;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* CONTENEDOR DE BOTONES HERO */
+.hero-botones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px; /* Separación horizontal y vertical automática */
+  flex-wrap: wrap;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  padding: 0 15px; /* Evita que toquen los bordes de la pantalla */
+}
+
+/* BOTÓN INCRÍBETE (DORADO) */
+.btn-inscribete {
+  background: #ffcc00 !important;
+  color: #000000 !important;
+  padding: 12px 24px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  display: inline-block !important;
+  border: none !important;
+}
+
+.btn-inscribete:hover {
+  background: #ffffff !important;
+  color: #b30000 !important;
+}
+
+/* BOTÓN WHATSAPP (VERDE OFICIAL) */
+.btn-wsp-hero {
+  background-color: #25D366 !important;
+  color: #ffffff !important;
+  padding: 12px 24px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  transition: transform 0.2s ease, background-color 0.3s ease !important;
+}
+
+.btn-wsp-hero:hover {
+  background-color: #1eb954 !important;
+  color: #ffffff !important;
+}
+
+/* AJUSTE RESPONSIVE PARA CELULARES (PANTALLAS PEQUEÑAS) */
+@media (max-width: 480px) {
+  .hero-botones {
+    flex-direction: column; /* Apila uno sobre otro */
+    gap: 12px; /* Espacio limpio entre ambos */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .btn-inscribete,
+  .btn-wsp-hero {
+    width: 85%; /* Se adaptan con un tamaño uniforme y cómodo para tocar */
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
