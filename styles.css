@@ -264,22 +264,51 @@ ul#galeria img:hover {
 /* CARRUSEL / CÓDIGO ÉTICO */
 #codigo-etico {
   background: #800000;
-  padding: 40px;
+  padding: 35px 40px;
   border-radius: 10px;
-  max-width: 1000px;
+  max-width: 1000px; /* Mismo tamaño estándar que las otras cards */
   margin: 30px auto;
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  box-sizing: border-box;
 }
 
 #codigo-etico h2 {
   font-size: 2em;
   border-bottom: 2px solid #ffcc00;
   padding-bottom: 10px;
+  color: #ffcc00;
+  text-align: center;
+  margin-bottom: 25px;
 }
 
 #codigo-etico p {
   line-height: 1.6;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* TAMAÑO Y CENTRADO DEL CARRUSEL */
+#carouselEtico {
+  max-width: 480px;  /* Ancho controlado para que no se expanda a toda la tarjeta */
+  margin: 0 auto;    /* Centra el carrusel en la card */
+}
+
+#carouselEtico .carousel-inner {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#carouselEtico .carousel-inner img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
 }
 
 /* ====================================================
@@ -305,8 +334,10 @@ ul#galeria img:hover {
 }
 
 .form-inscripcion input,
+.form-inscripcion select,
 .form-inscripcion textarea {
   width: 100% !important;
+  min-height: 48px !important;
   display: block !important;
   padding: 10px 12px !important;
   border: 2px solid #ffcc00 !important;
@@ -315,7 +346,23 @@ ul#galeria img:hover {
   box-sizing: border-box !important;
   background-color: #ffffff !important;
   color: #000000 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  line-height: 1.4 !important;
   transition: border-color 0.2s ease;
+}
+
+.form-inscripcion input[type="date"] {
+  position: relative;
+  text-align: left;
+  font-family: inherit;
+  color: #000000 !important;
+}
+
+.form-inscripcion input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  padding-right: 4px;
 }
 
 .form-inscripcion button.btn {

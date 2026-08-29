@@ -9,7 +9,7 @@ if (empty($_SESSION['csrf_token'])) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formulario de Inscripción - Escuela Kung Fu Valle Aconcagua</title>
+  <title>Formulario de Inscripción - Escuela Kung Fu Long Rinconada</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -48,19 +48,26 @@ if (empty($_SESSION['csrf_token'])) {
         <label for="email">Correo electrónico:</label>
         <input type="email" id="email" name="email" placeholder="Ej: juan.perez@gmail.com" required>
  
+        <!-- CAMPO FECHA CON PLACEHOLDER DINÁMICO -->
         <label for="fecha">Fecha de nacimiento:</label>
-        <input type="date" id="fecha" name="fecha" required>
+        <input type="text" 
+               id="fecha" 
+               name="fecha" 
+               placeholder="Ej: 15/05/2004" 
+               onfocus="(this.type='date')" 
+               onblur="if(!this.value) this.type='text'" 
+               required>
  
         <label for="direccion">Dirección:</label>
         <input type="text" id="direccion" name="direccion" placeholder="Ej: Calle Los Olivos 123, Rinconada" required>
  
-        <label for="apoderado">Nombre de apoderado:</label>
+        <label for="apoderado">Nombre de apoderado (si es menor de edad):</label>
         <input type="text" id="apoderado" name="apoderado" placeholder="Ej: María González">
  
-        <label for="emergencia">Número de emergencias:</label>
-        <input type="tel" id="emergencia" name="emergencia" placeholder="Ej: 987654321" required>
+        <label for="emergencia">Número de emergencias (WhatsApp/Llamadas):</label>
+        <input type="tel" id="emergencia" name="emergencia" placeholder="Ej: 987654321" maxlength="9" pattern="[0-9]{9}" required>
  
-        <label for="enfermedad">¿Padece alguna enfermedad?</label>
+        <label for="enfermedad">¿Padece alguna enfermedad o lesión?</label>
         <textarea id="enfermedad" name="enfermedad" rows="3" placeholder="Ej: Asma, hipertensión, ninguna"></textarea>
  
         <button type="submit" class="btn">Enviar Inscripción</button>
@@ -70,7 +77,7 @@ if (empty($_SESSION['csrf_token'])) {
  
   <!-- FOOTER -->
   <footer>
-    <p>&copy; 2026 Escuela Kung Fu Valle Aconcagua | manu.kf.chlft@gmail.com</p>
+    <p>&copy; 2026 Escuela Kung Fu Long Rinconada | manu.kf.chlft@gmail.com</p>
   </footer>
  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
