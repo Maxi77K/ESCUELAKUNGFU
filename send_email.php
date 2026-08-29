@@ -100,7 +100,7 @@ try {
  
     // Emisor, receptor y botón de responder directo al alumno
     $mail->setFrom('maximiliano33zk@gmail.com', 'Escuela Kung Fu Web');
-    $mail->addAddress('maximiliano33zk@gmail.com');
+    $mail->addAddress('manu.kf.chlft@gmail.com');
     $mail->addReplyTo($email, $nombre);
  
     // Contenido del Correo

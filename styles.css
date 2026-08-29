@@ -173,6 +173,8 @@ main h3 {
 main p {
   line-height: 1.6;
   margin-bottom: 20px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 main ul {
@@ -487,6 +489,11 @@ aside#clima-aside h3 {
   .card-profesor {
     flex-direction: column;
     text-align: center;
+  }
+
+  .card-profesor .bio p {
+    text-align: justify;
+    text-justify: inter-word;
   }
 
   .card-profesor img {
