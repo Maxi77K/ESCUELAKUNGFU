@@ -31,7 +31,7 @@ if (empty($_SESSION['csrf_token'])) {
   <header class="hero">
     <div class="hero-content">
       <h1>Formulario de Inscripción</h1>
-      <p class="lema">El profesor Manuel Castro de Long Rinconada se pondrá en contacto contigo por teléfono o correo electrónico una vez enviado el formulario.</p>
+      <p class="lema lema-justify">El profesor Manuel Castro de Long Rinconada se pondrá en contacto contigo por teléfono o correo electrónico una vez enviado el formulario.</p>
  
       <form id="formInscripcion" action="send_email.php" method="post" class="form-inscripcion">
         <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">

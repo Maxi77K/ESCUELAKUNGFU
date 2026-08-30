@@ -1,4 +1,10 @@
-/* === BASE === */
+/* =====================================================
+   ESCUELA KUNG FU LONG RINCONADA — HOJA DE ESTILOS
+   ===================================================== */
+
+/* ===================================================
+   BASE
+   =================================================== */
 html, body {
   height: 100%;
   margin: 0;
@@ -77,7 +83,7 @@ main {
 }
 
 /* ===================================================
-   HERO / INICIO (DISTANCIA CALIBRADA CON PROFESOR)
+   HERO / INICIO
    =================================================== */
 .hero {
   flex: 0 0 auto;
@@ -87,19 +93,6 @@ main {
   justify-content: flex-start;
   text-align: center;
   padding-bottom: 0 !important;
-}
-
-/* LOGO: Con el mismo margen superior que tienen las tarjetas de Profesor y Ubicación */
-.logo-img {
-  width: 220px;
-  margin-top: 30px; /* Igual a la distancia de la tarjeta de profesor */
-  margin-bottom: 15px;
-  border: 5px solid #ffcc00;
-  border-radius: 50%;
-  box-shadow: 0 0 20px rgba(0,0,0,0.6);
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .hero h1 {
@@ -115,7 +108,76 @@ main {
   margin: 10px 0 15px;
 }
 
-/* BOTÓN INCRÍBETE Y SU SEPARACIÓN HACIA QUIÉNES SOMOS */
+/* Párrafo justificado (usado en el "lema" de index.html e inscribete.php) */
+.lema-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* LOGO */
+.logo-img {
+  width: 220px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border: 5px solid #ffcc00;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===================================================
+   BOTONES DEL HERO
+   =================================================== */
+.hero-botones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  padding: 0 15px;
+}
+
+.btn-inscribete {
+  background: #ffcc00 !important;
+  color: #000000 !important;
+  padding: 12px 24px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  display: inline-block !important;
+  border: none !important;
+}
+
+.btn-inscribete:hover {
+  background: #ffffff !important;
+  color: #b30000 !important;
+}
+
+.btn-wsp-hero {
+  background-color: #25D366 !important;
+  color: #ffffff !important;
+  padding: 12px 24px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  transition: transform 0.2s ease, background-color 0.3s ease !important;
+}
+
+.btn-wsp-hero:hover {
+  background-color: #1eb954 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* Botón genérico (inscribete.php, ubicacion.html, etc.) */
 .btn {
   background: #ffcc00;
   color: #000;
@@ -134,7 +196,7 @@ main {
 }
 
 /* ===================================================
-   MAIN SECTIONS (TARJETAS UNIFORMES)
+   MAIN / TARJETAS UNIFORMES
    =================================================== */
 main {
   flex: 1;
@@ -150,7 +212,7 @@ main section {
   box-sizing: border-box;
 }
 
-/* REDUCCIÓN DE DISTANCIA ENTRE EL BOTÓN Y QUIÉNES SOMOS EN INDEX */
+/* Reducción de distancia entre el botón y "Quiénes Somos" en index */
 #quienes-somos {
   margin-top: 20px !important;
 }
@@ -197,7 +259,9 @@ main li {
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
 }
 
-/* CARD PROFESOR (BASE ESCRITORIO) */
+/* ===================================================
+   CARD PROFESOR (BASE ESCRITORIO)
+   =================================================== */
 .card-profesor {
   display: flex;
   align-items: center;
@@ -218,7 +282,9 @@ main li {
   flex: 1;
 }
 
-/* MAPA RESPONSIVE */
+/* ===================================================
+   MAPA RESPONSIVE
+   =================================================== */
 iframe {
   width: 100%;
   max-width: 100%;
@@ -226,7 +292,9 @@ iframe {
   box-sizing: border-box;
 }
 
-/* GALERÍA */
+/* ===================================================
+   GALERÍA
+   =================================================== */
 #galeria ul,
 ul#galeria {
   display: grid;
@@ -263,12 +331,14 @@ ul#galeria img:hover {
   box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
 }
 
-/* CARRUSEL / CÓDIGO ÉTICO */
+/* ===================================================
+   CARRUSEL / CÓDIGO ÉTICO
+   =================================================== */
 #codigo-etico {
   background: #800000;
   padding: 35px 40px;
   border-radius: 10px;
-  max-width: 1000px; /* Mismo tamaño estándar que las otras cards */
+  max-width: 1000px;
   margin: 30px auto;
   box-shadow: 0 0 15px rgba(0,0,0,0.5);
   box-sizing: border-box;
@@ -290,10 +360,9 @@ ul#galeria img:hover {
   text-justify: inter-word;
 }
 
-/* TAMAÑO Y CENTRADO DEL CARRUSEL */
 #carouselEtico {
-  max-width: 480px;  /* Ancho controlado para que no se expanda a toda la tarjeta */
-  margin: 0 auto;    /* Centra el carrusel en la card */
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 #carouselEtico .carousel-inner {
@@ -313,9 +382,9 @@ ul#galeria img:hover {
   box-shadow: 0 0 10px rgba(0,0,0,0.6);
 }
 
-/* ====================================================
+/* ===================================================
    FORMULARIO INSCRIPCIÓN
-   ==================================================== */
+   =================================================== */
 .form-inscripcion {
   background: #800000;
   padding: 25px;
@@ -384,7 +453,9 @@ ul#galeria img:hover {
   color: #b30000;
 }
 
-/* FOOTER */
+/* ===================================================
+   FOOTER
+   =================================================== */
 footer {
   background: #b30000;
   color: #fff;
@@ -393,9 +464,9 @@ footer {
   border-top: 3px solid #ffcc00;
 }
 
-/* ====================================================
+/* ===================================================
    ASIDE: CLIMA (AJAX + JSON)
-   ==================================================== */
+   =================================================== */
 aside#clima-aside {
   position: fixed;
   right: 20px;
@@ -466,11 +537,11 @@ aside#clima-aside h3 {
   margin: 0;
 }
 
-/* ================================
+/* =====================================================
    MEDIA QUERIES
-   ================================ */
+   ===================================================== */
 
-/* TABLET (max 768px) */
+/* ---------- TABLET (max 768px) ---------- */
 @media (max-width: 768px) {
   .hero,
   main {
@@ -527,7 +598,7 @@ aside#clima-aside h3 {
   }
 }
 
-/* CELULAR (max 480px) */
+/* ---------- CELULAR (max 480px) ---------- */
 @media (max-width: 480px) {
   nav,
   nav.nav-principal {
@@ -555,6 +626,25 @@ aside#clima-aside h3 {
   .logo-img {
     width: 120px;
     margin-top: 15px;
+  }
+
+  .lema-justify {
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+
+  .hero-botones {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .btn-inscribete,
+  .btn-wsp-hero {
+    width: 85%;
+    text-align: center;
+    box-sizing: border-box;
   }
 
   main section {
@@ -604,110 +694,5 @@ aside#clima-aside h3 {
     width: 100%;
     margin: 10px 0;
     border-radius: 8px;
-  }
-}
-
-/* CONTENEDOR DE BOTONES HERO */
-.hero-botones {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-  margin-bottom: 20px;
-}
-
-/* Botón Inscríbete (Dorado) */
-.btn-inscribete {
-  background: #ffcc00;
-  color: #000000;
-  padding: 12px 24px;
-}
-
-.btn-inscribete:hover {
-  background: #ffffff;
-  color: #b30000;
-}
-
-/* Botón WhatsApp Precios (Verde) */
-.btn-wsp-hero {
-  background: #25D366;
-  color: #ffffff;
-  padding: 12px 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-wsp-hero:hover {
-  background: #1eb954;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-/* CONTENEDOR DE BOTONES HERO */
-.hero-botones {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px; /* Separación horizontal y vertical automática */
-  flex-wrap: wrap;
-  margin-top: 10px;
-  margin-bottom: 25px;
-  padding: 0 15px; /* Evita que toquen los bordes de la pantalla */
-}
-
-/* BOTÓN INCRÍBETE (DORADO) */
-.btn-inscribete {
-  background: #ffcc00 !important;
-  color: #000000 !important;
-  padding: 12px 24px !important;
-  border-radius: 6px !important;
-  text-decoration: none !important;
-  font-weight: bold !important;
-  display: inline-block !important;
-  border: none !important;
-}
-
-.btn-inscribete:hover {
-  background: #ffffff !important;
-  color: #b30000 !important;
-}
-
-/* BOTÓN WHATSAPP (VERDE OFICIAL) */
-.btn-wsp-hero {
-  background-color: #25D366 !important;
-  color: #ffffff !important;
-  padding: 12px 24px !important;
-  border-radius: 6px !important;
-  text-decoration: none !important;
-  font-weight: bold !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border: none !important;
-  transition: transform 0.2s ease, background-color 0.3s ease !important;
-}
-
-.btn-wsp-hero:hover {
-  background-color: #1eb954 !important;
-  color: #ffffff !important;
-}
-
-/* AJUSTE RESPONSIVE PARA CELULARES (PANTALLAS PEQUEÑAS) */
-@media (max-width: 480px) {
-  .hero-botones {
-    flex-direction: column; /* Apila uno sobre otro */
-    gap: 12px; /* Espacio limpio entre ambos */
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .btn-inscribete,
-  .btn-wsp-hero {
-    width: 85%; /* Se adaptan con un tamaño uniforme y cómodo para tocar */
-    text-align: center;
-    box-sizing: border-box;
   }
 }
