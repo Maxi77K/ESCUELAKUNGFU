@@ -1,87 +1,109 @@
+Styles
+ · CSS
 /* =====================================================
    ESCUELA KUNG FU LONG RINCONADA — HOJA DE ESTILOS
+   Versión responsiva (mobile friendly)
    ===================================================== */
-
+ 
 /* ===================================================
    BASE
    =================================================== */
-html, body {
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+ 
+html {
   height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+ 
+body {
+  min-height: 100%;
   margin: 0;
   display: flex;
   flex-direction: column;
   font-family: 'Segoe UI', Arial, sans-serif;
   background: #b30000;
   color: #fff;
+  overflow-x: hidden; /* evita scroll horizontal por cualquier desborde */
 }
-
+ 
+img {
+  max-width: 100%;
+  height: auto;
+}
+ 
 /* ===================================================
-   NAV PRINCIPAL (BLINDADO CONTRA BOOTSTRAP)
+   NAV PRINCIPAL
    =================================================== */
-nav,
 nav.nav-principal {
-  background-color: #b30000 !important;
-  padding: 14px 20px !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  z-index: 1000 !important;
-  border-bottom: 3px solid #ffcc00 !important;
-  margin: 0 !important;
+  background-color: #b30000;
+  padding: 14px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 3px solid #ffcc00;
+  margin: 0;
 }
-
-nav .nav-container,
-nav > div {
+ 
+nav.nav-principal .nav-container {
   max-width: 1100px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
-nav ul,
-nav ul.nav-menu {
-  list-style: none !important;
-  display: flex !important;
-  flex-direction: row !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 30px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  flex-wrap: wrap !important;
+ 
+nav.nav-principal ul.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  margin: 0;
+  padding: 0;
 }
-
-nav li {
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+ 
+nav.nav-principal li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-
-nav li a {
-  color: #ffcc00 !important;
-  text-decoration: none !important;
-  font-weight: bold !important;
-  font-size: 1.05rem !important;
-  transition: color 0.3s ease, transform 0.2s ease !important;
-  display: inline-block !important;
+ 
+nav.nav-principal li a {
+  color: #ffcc00;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+  padding: 4px 0; /* zona táctil un poco más grande */
 }
-
-nav li a:hover {
-  color: #ffffff !important;
+ 
+nav.nav-principal li a:hover {
+  color: #ffffff;
   transform: translateY(-2px);
 }
-
+ 
 /* ===================================================
-   ESPACIADO SUPERIOR UNIFORME BAJO EL NAV FIJO
+   ESPACIADO SUPERIOR BAJO EL NAV FIJO
+   - El hero y el main reservan 80px para el nav.
+   - Si el main va justo después del hero (index),
+     no se repite el espacio.
    =================================================== */
 .hero,
 main {
-  padding-top: 80px !important;
+  padding-top: 80px;
 }
-
+ 
+.hero + main {
+  padding-top: 0;
+}
+ 
 /* ===================================================
    HERO / INICIO
    =================================================== */
@@ -92,92 +114,103 @@ main {
   align-items: center;
   justify-content: flex-start;
   text-align: center;
-  padding-bottom: 0 !important;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-bottom: 0;
 }
-
+ 
+.hero-content {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+ 
 .hero h1 {
-  font-size: 2.5em;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
   color: #ffcc00;
   margin-top: 10px;
   margin-bottom: 8px;
 }
-
+ 
 .hero p {
-  font-size: 1.2em;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
   color: #fff;
   margin: 10px 0 15px;
 }
-
-/* Párrafo justificado (usado en el "lema" de index.html e inscribete.php) */
+ 
+/* Párrafo justificado del "lema" */
 .lema-justify {
   text-align: justify;
   text-justify: inter-word;
 }
-
+ 
 /* LOGO */
 .logo-img {
-  width: 220px;
-  margin-top: 30px;
-  margin-bottom: 15px;
+  width: clamp(120px, 30vw, 220px);
+  margin: 30px auto 15px auto;
   border: 5px solid #ffcc00;
   border-radius: 50%;
-  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
   display: block;
-  margin-left: auto;
-  margin-right: auto;
 }
-
+ 
 /* ===================================================
    BOTONES DEL HERO
    =================================================== */
 .hero-botones {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-  margin-bottom: 25px;
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+  margin: 15px auto 25px auto;
   padding: 0 15px;
 }
-
-.btn-inscribete {
-  background: #ffcc00 !important;
-  color: #000000 !important;
-  padding: 12px 24px !important;
-  border-radius: 6px !important;
-  text-decoration: none !important;
-  font-weight: bold !important;
-  display: inline-block !important;
-  border: none !important;
-}
-
-.btn-inscribete:hover {
-  background: #ffffff !important;
-  color: #b30000 !important;
-}
-
+ 
 .btn-wsp-hero {
-  background-color: #25D366 !important;
-  color: #ffffff !important;
-  padding: 12px 24px !important;
-  border-radius: 6px !important;
-  text-decoration: none !important;
-  font-weight: bold !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border: none !important;
-  transition: transform 0.2s ease, background-color 0.3s ease !important;
+  background-color: #25D366;
+  color: #ffffff;
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: transform 0.2s ease, background-color 0.3s ease;
 }
-
+ 
 .btn-wsp-hero:hover {
-  background-color: #1eb954 !important;
-  color: #ffffff !important;
+  background-color: #1eb954;
+  color: #ffffff;
   transform: translateY(-2px);
 }
-
-/* Botón genérico (inscribete.php, ubicacion.html, etc.) */
+ 
+.btn-inscribete {
+  background: #ffcc00;
+  color: #000000;
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  border: none;
+}
+ 
+.btn-inscribete:hover {
+  background: #ffffff;
+  color: #b30000;
+}
+ 
+/* Botón genérico */
 .btn {
   background: #ffcc00;
   color: #000;
@@ -189,66 +222,69 @@ main {
   display: inline-block;
   border: none;
 }
-
+ 
 .btn:hover {
   background: #fff;
   color: #b30000;
 }
-
+ 
 /* ===================================================
-   MAIN / TARJETAS UNIFORMES
+   MAIN / TARJETAS
    =================================================== */
 main {
   flex: 1;
+  width: 100%;
 }
-
-main section {
+ 
+main section,
+#codigo-etico {
   background: #800000;
   padding: 35px 40px;
   margin: 30px auto;
   border-radius: 10px;
   max-width: 1000px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
-  box-sizing: border-box;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
 }
-
-/* Reducción de distancia entre el botón y "Quiénes Somos" en index */
+ 
+/* Menos distancia entre el botón y "Quiénes Somos" */
 #quienes-somos {
-  margin-top: 20px !important;
+  margin-top: 20px;
 }
-
+ 
 main h2 {
   color: #ffcc00;
   text-align: center;
   margin-bottom: 25px;
-  font-size: 2em;
+  font-size: clamp(1.3rem, 4vw, 2rem);
   border-bottom: 2px solid #ffcc00;
   padding-bottom: 10px;
 }
-
+ 
 main h3 {
   color: #ffcc00;
   margin-top: 20px;
-  font-size: 1.4em;
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
 }
-
+ 
 main p {
   line-height: 1.6;
   margin-bottom: 20px;
   text-align: justify;
   text-justify: inter-word;
+  overflow-wrap: break-word;
 }
-
+ 
 main ul {
   list-style: disc;
   padding-left: 40px;
   margin-bottom: 20px;
 }
-
+ 
 main li {
   margin-bottom: 10px;
+  overflow-wrap: break-word;
 }
-
+ 
 /* Imagen de historia */
 .historia-img {
   display: block;
@@ -256,62 +292,71 @@ main li {
   height: auto;
   margin: 20px auto;
   border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
 }
-
+ 
 /* ===================================================
-   CARD PROFESOR (BASE ESCRITORIO)
+   CARD PROFESOR
    =================================================== */
 .card-profesor {
   display: flex;
   align-items: center;
   gap: 25px;
 }
-
+ 
 .card-profesor img {
   width: 220px;
   height: 220px;
   object-fit: cover;
   border-radius: 10px;
   border: 3px solid #ffcc00;
-  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
   flex-shrink: 0;
 }
-
+ 
 .card-profesor .bio {
   flex: 1;
+  min-width: 0;
 }
-
+ 
 /* ===================================================
-   MAPA RESPONSIVE
+   UBICACIÓN / MAPAS
    =================================================== */
+.mapa-container {
+  width: 100%;
+  margin-top: 15px;
+}
+ 
 iframe {
+  display: block;
   width: 100%;
   max-width: 100%;
+  height: 450px;
+  border: 0;
   border-radius: 10px;
-  box-sizing: border-box;
 }
-
+ 
 /* ===================================================
    GALERÍA
    =================================================== */
 #galeria ul,
 ul#galeria {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 20px;
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-
+ 
 #galeria li,
 ul#galeria li {
-  list-style: none !important;
+  list-style: none;
+  margin: 0;
   display: flex;
   justify-content: center;
 }
-
+ 
 #galeria img,
 ul#galeria img {
   width: 100%;
@@ -320,56 +365,29 @@ ul#galeria img {
   border-radius: 10px;
   border: 3px solid #ffcc00;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
-  box-sizing: border-box;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: block;
 }
-
+ 
 #galeria img:hover,
 ul#galeria img:hover {
   transform: scale(1.03);
   box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
 }
-
+ 
 /* ===================================================
    CARRUSEL / CÓDIGO ÉTICO
    =================================================== */
-#codigo-etico {
-  background: #800000;
-  padding: 35px 40px;
-  border-radius: 10px;
-  max-width: 1000px;
-  margin: 30px auto;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
-  box-sizing: border-box;
-}
-
-#codigo-etico h2 {
-  font-size: 2em;
-  border-bottom: 2px solid #ffcc00;
-  padding-bottom: 10px;
-  color: #ffcc00;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-#codigo-etico p {
-  line-height: 1.6;
-  margin-bottom: 25px;
-  text-align: justify;
-  text-justify: inter-word;
-}
-
 #carouselEtico {
   max-width: 480px;
   margin: 0 auto;
 }
-
+ 
 #carouselEtico .carousel-inner {
   border-radius: 8px;
   overflow: hidden;
 }
-
+ 
 #carouselEtico .carousel-inner img {
   width: 100%;
   max-width: 440px;
@@ -379,9 +397,9 @@ ul#galeria img:hover {
   display: block;
   margin: 0 auto;
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 }
-
+ 
 /* ===================================================
    FORMULARIO INSCRIPCIÓN
    =================================================== */
@@ -389,53 +407,56 @@ ul#galeria img:hover {
   background: #800000;
   padding: 25px;
   border-radius: 10px;
+  width: 100%;
   max-width: 500px;
   margin: 20px auto 40px auto;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
   gap: 15px;
-  box-sizing: border-box;
+  text-align: left;
 }
-
+ 
 .form-inscripcion label {
   font-weight: bold;
   color: #fff;
   text-align: left;
 }
-
+ 
 .form-inscripcion input,
 .form-inscripcion select,
 .form-inscripcion textarea {
   width: 100% !important;
-  min-height: 48px !important;
+  min-width: 0;
+  min-height: 48px;
   display: block !important;
-  padding: 10px 12px !important;
-  border: 2px solid #ffcc00 !important;
-  border-radius: 5px !important;
-  font-size: 1em !important;
-  box-sizing: border-box !important;
+  padding: 10px 12px;
+  border: 2px solid #ffcc00;
+  border-radius: 5px;
+  font-size: 1rem; /* 16px: evita el zoom automático en iPhone */
   background-color: #ffffff !important;
   color: #000000 !important;
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  line-height: 1.4 !important;
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 1.4;
   transition: border-color 0.2s ease;
 }
-
+ 
+.form-inscripcion textarea {
+  resize: vertical;
+}
+ 
 .form-inscripcion input[type="date"] {
-  position: relative;
   text-align: left;
   font-family: inherit;
-  color: #000000 !important;
 }
-
+ 
 .form-inscripcion input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.7;
   padding-right: 4px;
 }
-
+ 
 .form-inscripcion button.btn {
   background: #ffcc00;
   color: #000;
@@ -446,13 +467,27 @@ ul#galeria img:hover {
   cursor: pointer;
   transition: 0.3s;
   width: 100%;
+  min-height: 48px;
 }
-
+ 
 .form-inscripcion button.btn:hover {
   background: #fff;
   color: #b30000;
 }
-
+ 
+/* Contenedor y mensaje de error del RUT */
+.campo-rut-wrapper {
+  width: 100%;
+}
+ 
+#rut-error {
+  display: none;
+  color: #ffcc00;
+  font-size: 0.85em;
+  margin-top: 4px;
+  text-align: left;
+}
+ 
 /* ===================================================
    FOOTER
    =================================================== */
@@ -461,9 +496,11 @@ footer {
   color: #fff;
   text-align: center;
   padding: 20px;
+  margin-top: auto; /* queda abajo aunque la página sea corta */
   border-top: 3px solid #ffcc00;
+  overflow-wrap: break-word;
 }
-
+ 
 /* ===================================================
    ASIDE: CLIMA (AJAX + JSON)
    =================================================== */
@@ -476,12 +513,12 @@ aside#clima-aside {
   color: #fff;
   padding: 18px;
   border-radius: 12px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
   border: 2px solid #ffcc00;
   z-index: 999;
   text-align: center;
 }
-
+ 
 aside#clima-aside h3 {
   margin-top: 0;
   font-size: 1.1em;
@@ -490,20 +527,20 @@ aside#clima-aside h3 {
   padding-bottom: 8px;
   margin-bottom: 12px;
 }
-
+ 
 .clima-ciudad {
   font-size: 0.85em;
   color: #ffcc00;
   margin-bottom: 6px;
 }
-
+ 
 .clima-icono {
   width: 70px;
   height: 70px;
   margin: 0 auto;
   display: block;
 }
-
+ 
 .clima-temp {
   font-size: 2.4em;
   font-weight: bold;
@@ -511,188 +548,152 @@ aside#clima-aside h3 {
   line-height: 1;
   margin: 5px 0;
 }
-
+ 
 .clima-desc {
   font-size: 0.9em;
   text-transform: capitalize;
   color: #fff;
   margin-bottom: 10px;
 }
-
+ 
 .clima-detalles {
   display: flex;
   flex-direction: column;
   gap: 5px;
   font-size: 0.82em;
   color: #fff;
-  background: rgba(0,0,0,0.2);
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 8px;
   padding: 8px;
   margin-bottom: 10px;
 }
-
+ 
 .clima-actualizado {
   font-size: 0.7em;
   color: #ffcc0099;
   margin: 0;
 }
-
+ 
 /* =====================================================
    MEDIA QUERIES
    ===================================================== */
-
-/* ---------- TABLET (max 768px) ---------- */
+ 
+/* ---------- PANTALLAS MEDIANAS Y LAPTOPS (hasta 1500px) ----------
+   El aside fijo del clima se montaba sobre el contenido central. */
+@media (max-width: 1500px) {
+  aside#clima-aside {
+    position: static;
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+  }
+}
+ 
+/* ---------- TABLET (hasta 768px) ---------- */
 @media (max-width: 768px) {
-  .hero,
-  main {
-    padding-top: 80px !important;
-  }
-
-  .hero h1 {
-    font-size: 1.8em;
-  }
-
-  .logo-img {
-    width: 150px;
-    margin-top: 20px;
-  }
-
   .card-profesor {
     flex-direction: column;
     text-align: center;
   }
-
-  .card-profesor .bio p {
-    text-align: justify;
-    text-justify: inter-word;
-  }
-
+ 
   .card-profesor img {
     width: 180px;
     height: 180px;
     margin: 0 auto 15px auto;
   }
-
-  main section {
-    padding: 20px;
-    margin: 20px 10px;
-  }
-
+ 
+  main section,
   #codigo-etico {
     padding: 20px;
     margin: 20px 10px;
   }
-
+ 
   .form-inscripcion {
-    max-width: 100%;
-    margin: 10px;
+    margin: 10px auto 30px auto;
     padding: 15px;
   }
-
-  aside#clima-aside {
-    position: static;
-    width: 100%;
-    margin: 20px auto;
-    box-sizing: border-box;
-    border-radius: 10px;
+ 
+  iframe {
+    height: 350px;
   }
 }
-
-/* ---------- CELULAR (max 480px) ---------- */
+ 
+/* ---------- CELULAR (hasta 480px) ---------- */
 @media (max-width: 480px) {
-  nav,
   nav.nav-principal {
-    padding: 10px 8px !important;
+    padding: 10px 8px;
   }
-
-  nav ul,
-  nav ul.nav-menu {
-    gap: 12px !important;
+ 
+  nav.nav-principal ul.nav-menu {
+    gap: 6px 14px;
   }
-
-  nav li a {
-    font-size: 0.88rem !important;
+ 
+  nav.nav-principal li a {
+    font-size: 0.9rem;
   }
-
+ 
   .hero,
   main {
-    padding-top: 75px !important;
+    padding-top: 75px;
   }
-
-  .hero h1 {
-    font-size: 1.4em;
+ 
+  .hero + main {
+    padding-top: 0;
   }
-
+ 
   .logo-img {
-    width: 120px;
     margin-top: 15px;
   }
-
-  .lema-justify {
-    padding: 0 15px;
-    box-sizing: border-box;
-  }
-
-  .hero-botones {
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .btn-inscribete,
-  .btn-wsp-hero {
-    width: 85%;
-    text-align: center;
-    box-sizing: border-box;
-  }
-
-  main section {
+ 
+  main section,
+  #codigo-etico {
     padding: 15px;
-    margin: 15px 5px;
-    border-radius: 5px;
+    margin: 15px 8px;
+    border-radius: 6px;
   }
-
-  main h2 {
-    font-size: 1.3em;
+ 
+  /* El texto justificado deja huecos grandes en columnas angostas */
+  main p,
+  .lema-justify {
+    text-align: left;
   }
-
+ 
   main ul {
-    padding-left: 20px;
+    padding-left: 22px;
   }
-
+ 
+  iframe {
+    height: 280px;
+  }
+ 
   #galeria ul,
   ul#galeria {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-    padding: 0 !important;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-
-  #galeria img,
-  ul#galeria img {
-    width: 100%;
-    height: auto;
-  }
-
+ 
   .form-inscripcion {
-    padding: 10px;
-    gap: 10px;
+    padding: 12px;
+    gap: 12px;
   }
-
-  .form-inscripcion input,
-  .form-inscripcion textarea {
-    font-size: 0.95em;
-  }
-
+ 
   footer {
-    font-size: 0.85em;
+    font-size: 0.85rem;
     padding: 15px;
   }
-
+ 
   aside#clima-aside {
-    position: static;
-    width: 100%;
-    margin: 10px 0;
+    margin: 10px 8px;
+    width: auto;
     border-radius: 8px;
   }
 }
+ 
+/* Respeta a quienes desactivan las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+ 
